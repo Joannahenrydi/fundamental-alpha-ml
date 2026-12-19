@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fundamental-alpha-ml"
+version = "1.0.0"
+description = "Walk-forward equity ranking with fundamental and momentum inputs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+dependencies = [
+  "numpy>=1.24,<3",
+  "pandas>=2,<3",
+  "scipy>=1.10,<2",
+]
+
+[project.optional-dependencies]
+ml = ["scikit-learn==1.10.0", "lightgbm==4.7.0", "xgboost==3.4.1", "pyarrow>=14", "matplotlib>=3.8,<4"]
+data = ["pyarrow>=14"]
+dev = ["pytest>=8,<9", "ruff>=0.8,<1"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scripts*", "features*", "portfolio*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
